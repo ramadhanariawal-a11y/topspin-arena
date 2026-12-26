@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071d17">
+  <title>Booking Mahjong | TOP SPIN ARENA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">TS</span><span>TOP SPIN <b>ARENA</b><small>MAHJONG TABLE BOOKING</small></span></a>
+  <a class="admin-link" href="admin.html">Admin <span>↗</span></a>
+</header>
+<main class="shell">
+  <section class="hero">
+    <div class="eyebrow"><span class="live-dot"></span> RESERVASI ONLINE</div>
+    <h1>Waktunya <em>bermain.</em><br>Mejanya kami siapkan.</h1>
+    <p>Amankan meja Mahjong favoritmu dalam beberapa langkah. Pilih tanggal, meja, dan jam bermain.</p>
+    <div class="hero-meta"><span>◷ 06.00 – 00.00 WIB</span><span>◆ Rp50.000 / jam</span><span>▦ 2 meja tersedia</span></div>
+  </section>
+
+  <section class="booking-layout">
+    <div class="panel booking-panel">
+      <div class="section-head"><div><span class="step">01</span><h2>Pilih jadwal bermain</h2></div><span class="muted">Semua waktu WIB</span></div>
+      <label class="field-label" for="booking-date">Tanggal bermain</label>
+      <input id="booking-date" class="control" type="date">
+      <div class="section-head table-head"><div><span class="step">02</span><h2>Pilih meja</h2></div><span class="muted">Pilih satu meja</span></div>
+      <div id="table-list" class="table-list"><div class="skeleton"></div><div class="skeleton"></div></div>
+      <div class="section-head slots-head"><div><span class="step">03</span><h2>Pilih jam</h2></div><span class="muted">Bisa pilih beberapa jam berurutan</span></div>
+      <div class="slot-legend"><span><i class="legend-dot available"></i>Tersedia</span><span><i class="legend-dot selected"></i>Dipilih</span><span><i class="legend-dot booked"></i>Terisi</span></div>
+      <div id="slot-grid" class="slot-grid"><div class="empty-state">Pilih tanggal dan meja terlebih dahulu.</div></div>
+      <div class="selection-bar"><div><small>Durasi terpilih</small><strong id="duration-label">0 jam</strong></div><div><small>Total biaya</small><strong id="total-label">Rp0</strong></div></div>
+    </div>
+
+    <aside class="panel summary-panel">
+      <div class="section-head"><div><span class="step">04</span><h2>Data pemesan</h2></div></div>
+      <form id="booking-form">
+        <label class="field-label" for="customer-name">Nama lengkap</label>
+        <input class="control" id="customer-name" required minlength="2" maxlength="100" placeholder="Nama kamu">
+        <label class="field-label" for="customer-phone">Nomor WhatsApp</label>
+        <input class="control" id="customer-phone" required inputmode="tel" placeholder="08xxxxxxxxxx">
+        <label class="field-label" for="player-count">Jumlah pemain</label>
+        <select class="control" id="player-count"><option>1-2 orang</option><option>3-4 orang</option><option>5-6 orang</option></select>
+        <div class="summary-card">
+          <div class="summary-line"><span>Tanggal</span><b id="sum-date">Belum dipilih</b></div>
+          <div class="summary-line"><span>Meja</span><b id="sum-table">Belum dipilih</b></div>
+          <div class="summary-line"><span>Jam</span><b id="sum-time">Belum dipilih</b></div>
+          <div class="summary-line total"><span>Total</span><b id="sum-total">Rp0</b></div>
+        </div>
+        <button class="btn btn-primary" id="book-button" type="submit" disabled>LANJUTKAN BOOKING <span>→</span></button>
+        <p class="fine-print">Slot akan ditahan saat booking dibuat. Selesaikan pembayaran dan unggah bukti agar admin dapat memverifikasi reservasi.</p>
+      </form>
+    </aside>
+  </section>
+
+  <section id="payment-section" class="panel payment-panel hidden">
+    <div class="section-head"><div><span class="step">05</span><h2>Selesaikan pembayaran</h2></div><span class="status-pill pending">Menunggu pembayaran</span></div>
+    <div class="payment-grid">
+      <div class="qris-wrap"><div id="qris-placeholder" class="qris-placeholder"><span>QRIS</span><small>Gambar QRIS belum dikonfigurasi</small></div><img id="qris-image" class="qris-image hidden" alt="QRIS TOP SPIN ARENA"></div>
+      <div class="payment-info">
+        <p class="muted">Kode booking</p><div class="booking-code" id="payment-code">—</div>
+        <p class="muted">Total pembayaran</p><div class="payment-total" id="payment-total">Rp0</div>
+        <p class="instruction">Scan QRIS di samping menggunakan aplikasi pembayaran. Setelah transfer, unggah bukti pembayaran di bawah.</p>
+        <label class="field-label" for="proof-file">Bukti pembayaran (JPG / PNG / PDF)</label>
+        <input class="control file-control" id="proof-file" type="file" accept="image/jpeg,image/png,application/pdf">
+        <button class="btn btn-primary" id="proof-button" type="button">KIRIM BUKTI PEMBAYARAN <span>→</span></button>
+        <div id="payment-message" class="notice hidden"></div>
+        <p class="fine-print">Pembayaran QRIS statis diverifikasi manual oleh admin. Reservasi berstatus terkonfirmasi setelah admin menyetujui bukti pembayaran.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lookup-row">
+    <div><h3>Sudah punya kode booking?</h3><p>Cek status reservasi kapan saja.</p></div>
+    <div class="lookup-controls"><input id="lookup-code" class="control" placeholder="Contoh: TS-A1B2C3D4"><input id="lookup-phone" class="control" placeholder="Nomor WhatsApp"><button id="lookup-button" class="btn btn-secondary">CEK STATUS</button></div>
+    <div id="lookup-result" class="lookup-result hidden"></div>
+  </section>
+</main>
+<footer><span>© TOP SPIN ARENA</span><span>MAHJONG • PLAY YOUR GAME</span></footer>
+<div id="toast" class="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script><script src="customer.js"></script>
+<script>
+  // QRIS resmi TOP SPIN ARENA dari Supabase Storage
+  (function () {
+    const qrisUrl = "https://sdjjelsvwmbttsjumyvz.supabase.co/storage/v1/object/public/Qris/WhatsApp%20Image%202026-12-19%20at%2016.13.04.jpeg";
+    const image = document.getElementById("qris-image");
+    const placeholder = document.getElementById("qris-placeholder");
+    if (!image || !placeholder) return;
+    image.onload = function () {
+      image.classList.remove("hidden");
+      placeholder.classList.add("hidden");
+    };
+    image.onerror = function () {
+      image.classList.add("hidden");
+      placeholder.classList.remove("hidden");
+      placeholder.querySelector("small").textContent = "QRIS gagal dimuat. Periksa koneksi internet.";
+    };
+    image.src = qrisUrl;
+  })();
+</script>
+</body></html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Dashboard | TOP SPIN ARENA</title><link rel="stylesheet" href="styles.css"></head>
+<body class="admin-body">
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">TS</span><span>TOP SPIN <b>ARENA</b><small>ADMIN CONSOLE</small></span></a><a class="admin-link" href="index.html">← Website customer</a></header>
+<main class="admin-shell">
+  <section class="hero admin-hero"><div class="eyebrow">MANAGEMENT CONSOLE</div><h1>Dashboard <em>admin.</em></h1><p>Kelola reservasi, verifikasi pembayaran, dan ketersediaan meja Mahjong.</p></section>
+  <section id="login-panel" class="panel login-panel"><h2>Masuk sebagai admin</h2><p class="muted">Gunakan akun Supabase Auth yang sudah diberi role topspin_admin.</p>
+    <form id="login-form"><label class="field-label">Email admin</label><input class="control" id="admin-email" type="email" required placeholder="admin@topspin.id"><label class="field-label">Password</label><input class="control" id="admin-password" type="password" required placeholder="Password"><button class="btn btn-primary">MASUK DASHBOARD →</button></form><div id="login-error" class="notice error hidden"></div>
+  </section>
+  <section id="dashboard" class="hidden">
+    <div class="dashboard-toolbar"><div><h2>Ringkasan reservasi</h2><p class="muted" id="admin-identity"></p></div><div class="toolbar-actions"><button id="refresh-button" class="btn btn-secondary">↻ REFRESH</button><button id="logout-button" class="btn btn-ghost">KELUAR</button></div></div>
+    <div class="stats-grid"><div class="stat-card"><small>Total booking</small><strong id="stat-total">0</strong></div><div class="stat-card"><small>Perlu verifikasi</small><strong id="stat-pending">0</strong></div><div class="stat-card"><small>Terkonfirmasi</small><strong id="stat-confirmed">0</strong></div><div class="stat-card"><small>Potensi omzet</small><strong id="stat-revenue">Rp0</strong></div></div>
+    <div class="panel admin-table-panel"><div class="section-head"><div><span class="step">01</span><h2>Daftar booking</h2></div><select id="status-filter" class="control filter-select"><option value="all">Semua status</option><option value="awaiting_verification">Perlu verifikasi</option><option value="pending_payment">Menunggu pembayaran</option><option value="confirmed">Terkonfirmasi</option><option value="rejected">Ditolak</option><option value="cancelled">Dibatalkan</option></select></div>
+    <div class="table-scroll"><table><thead><tr><th>Booking</th><th>Pemesan</th><th>Jadwal</th><th>Meja</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="booking-rows"><tr><td colspan="7" class="empty-state">Memuat data...</td></tr></tbody></table></div></div>
+    <div class="panel table-management"><div class="section-head"><div><span class="step">02</span><h2>Pengaturan meja</h2></div></div><div id="table-management-list"></div><p class="fine-print">Meja yang dinonaktifkan tidak akan muncul pada pilihan customer. Untuk menambah meja baru, gunakan Table Editor Supabase → mahjong_tables.</p></div>
+  </section>
+</main><div id="toast" class="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="admin.js"></script>
+</body></html>
